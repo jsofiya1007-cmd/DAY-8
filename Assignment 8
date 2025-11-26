@@ -1,0 +1,59 @@
+1. What is the difference between Compiler Error and Exception?
+Aspect                Compiler Error                                              Exception 
+
+When it occurs       During compilation (before running the program)        During runtime (while the program is running)      
+
+Cause                Syntax errors, missing semicolons, wrong types         Invalid operations like divide by zero, null access 
+
+Handled by           Compiler (stops the code from compiling)               Can be handled using try-catch blocks              
+
+Example             int a = "text"; (type mismatch)                         int a = 10/0; (division by zero)                 |
+
+Summary:
+- Compiler errors prevent the program from running.
+- Exceptions happen while the program is running and can be managed in code.
+
+
+2. Write a program to read an array out of the bounds and handle exception
+
+public class ArrayExceptionExample {
+    public static void main(String[] args) {
+        int[] numbers = {10, 20, 30, 40};
+
+        try {
+            // Trying to access index 5 which doesn't exist (only 0 to 3 are valid)
+            System.out.println("Value: " + numbers[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Exception caught: " + e);
+            System.out.println("You are trying to access an index that doesn't exist in the array.");
+        }
+
+        System.out.println("Program continues...");
+    }
+}
+
+  3. Write a program read an input from user (Scanner) and handle the runtime exception when try to divide by zero
+
+import java.util.Scanner;
+
+public class DivideByZeroExample {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter numerator: ");
+            int numerator = input.nextInt();
+
+            System.out.print("Enter denominator: ");
+            int denominator = input.nextInt();
+
+            int result = numerator / denominator;
+            System.out.println("Result: " + result);
+
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Cannot divide by zero.");
+        }
+
+        System.out.println("Program completed.");
+    }
+}
